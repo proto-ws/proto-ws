@@ -37,7 +37,7 @@ from models.pr_av_rhythm_embedder import (
 
 PROJECT_ROOT = os.environ.get(
     "PROTO_ROOT",
-    "/path/to/project"
+    os.environ.get("PROTO_ROOT", ".")
 )
 
 def root_path(rel_path):

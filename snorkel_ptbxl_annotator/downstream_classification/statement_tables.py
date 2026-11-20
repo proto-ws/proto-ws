@@ -15,6 +15,7 @@ Run from downstream_classification/:
     python statement_tables.py --blackbox strodthoff_fig5_xresnet1d101.csv
 Writes statement_tables.tex (into --out_dir, default: the ablation folder).
 """
+import os
 import argparse
 import json
 import sys
@@ -23,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OUT = Path("/path/to/project/snorkel_ptbxl_annotator/outputs")
+OUT = Path(os.environ.get("PROTO_ROOT", "."), "snorkel_ptbxl_annotator/outputs")
 TASKS = [("all", "statements"), ("diag", "statements"), ("subdiag", "classes"),
          ("super", "classes"), ("form", "statements"), ("rhythm", "statements")]
 FAMS = ["QRS", "ST", "PR/AV", "AXV"]

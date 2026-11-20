@@ -12,7 +12,7 @@ from tqdm import tqdm
 # =========================================================
 # PATH SETUP
 # =========================================================
-PROJECT_ROOT = "/path/to/project"
+PROJECT_ROOT = os.environ.get("PROTO_ROOT", ".")
 sys.path.insert(0, PROJECT_ROOT)
 
 from snorkel_ptbxl_QRS_annotator.models.qrs_embedder import MultiLeadQRSEmbedder

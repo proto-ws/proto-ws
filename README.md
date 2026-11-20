@@ -13,15 +13,13 @@ Place the data under the project root (or set `PROTO_ROOT` to the folder that co
 - `ptbxl_segmentations_8bit/`: the published soft delineation of all PTB-XL records
   (Wagner et al. 2024, Zenodo 7610236)
 
-Some scripts still contain the placeholder `/path/to/project`; replace it by your project root.
-
 ## Model variants
 
-| Name in the code | Name in the paper |
-|---|---|
-| `full` | ours (signal and weak label masks) |
-| `noweak` (ST, PR/AV), `no_mask` (QRS, AXV) | without weak labels |
-| `mask_only` | weak labels only |
+| Name in the code                               | Name in the paper                  |
+| ---------------------------------------------- | ---------------------------------- |
+| `full`                                       | ours (signal and weak label masks) |
+| `noweak` (ST, PR/AV), `no_mask` (QRS, AXV) | without weak labels                |
+| `mask_only`                                  | weak labels only                   |
 
 ## Pipeline
 
@@ -31,12 +29,12 @@ Run the steps in this order. Each script describes its arguments in its header.
 `<family>/annotators/*_from_delineation.py` are applied by `<family>/runs/run_*_delineation.py`,
 and the votes are aggregated by `train_*label_model.py`.
 
-| Family | Folder |
-|---|---|
-| QRS | `snorkel_ptbxl_QRS_annotator/` |
-| ST | `snorkel_ptbxl_annotator/` |
-| PR/AV | `snorkel_ptbxl_PR_AV_annotator/` |
-| AXV | `snorkel_ptbxl_AXV_annotator/` |
+| Family | Folder                             |
+| ------ | ---------------------------------- |
+| QRS    | `snorkel_ptbxl_QRS_annotator/`   |
+| ST     | `snorkel_ptbxl_annotator/`       |
+| PR/AV  | `snorkel_ptbxl_PR_AV_annotator/` |
+| AXV    | `snorkel_ptbxl_AXV_annotator/`   |
 
 **2. Segments.** `build_qrs_beat_dataset.py`, `build_st_episode_dataset.py`,
 `build_pr_av_datasets.py`, `build_axv_beat_dataset.py` cut the analysis units of each family and
@@ -58,15 +56,15 @@ prototypes; `run_ablation.sh` trains and evaluates the classifier for all varian
 
 **6. Evaluation (Sections 6 and 7, appendix).**
 
-| Script | Results |
-|---|---|
-| `evaluation/run_evaluation.sh` | predicate and lead purity, statement enrichment and its figure |
+| Script                                    | Results                                                         |
+| ----------------------------------------- | --------------------------------------------------------------- |
+| `evaluation/run_evaluation.sh`          | predicate and lead purity, statement enrichment and its figure  |
 | `target_auroc.py`, `bootstrap_auc.py` | AUROC on targets and other statements with paired bootstrap CIs |
-| `compare_protoecgnet.py` | comparison with ProtoECGNet and xresnet1d101 |
-| `faithfulness_ablation.py` | family and group deletions |
-| `explain_ecg.py` | explanation figures and the prototype deletion test |
-| `prototype_drift.py` | distance of the trained prototypes to their construction |
-| `statement_tables.py` | prototypes per statement and family |
+| `compare_protoecgnet.py`                | comparison with ProtoECGNet and xresnet1d101                    |
+| `faithfulness_ablation.py`              | family and group deletions                                      |
+| `explain_ecg.py`                        | explanation figures and the prototype deletion test             |
+| `prototype_drift.py`                    | distance of the trained prototypes to their construction        |
+| `statement_tables.py`                   | prototypes per statement and family                             |
 
 ## Requirements
 

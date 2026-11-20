@@ -45,13 +45,14 @@ Besides the macro means, a WEIGHTED block: the per-statement AUROCs weighted by 
     python target_auroc.py --task all --variant all4_avg_linhead_sched --boot 1000 --blackbox_name xresnet1d101 \
         --blackbox_probs ~/ecg_ptbxl_benchmarking/output/exp0/models/fastai_xresnet1d101
 """
+import os
 import argparse
 import json
 from pathlib import Path
 
 import pandas as pd
 
-OUT = Path("/path/to/project/snorkel_ptbxl_annotator/outputs")
+OUT = Path(os.environ.get("PROTO_ROOT", "."), "snorkel_ptbxl_annotator/outputs")
 TARGETS = {                                                       # Table tab:target_statements
     "QRS":   ["CRBBB", "IRBBB", "CLBBB", "ILBBB", "IVCD"],
     "ST":    ["ISC_", "ISCAL", "ISCAS", "ISCIN", "ISCIL", "ISCLA", "ISCAN", "INJAS", "INJAL", "INJIL",
@@ -79,8 +80,8 @@ ap.add_argument("--root", default="", help="outputs sub-folder of our models, e.
                 "(an end-to-end tag; the task folder _diag etc. is found from --task); default: the decoupled ablation")
 ap.add_argument("--blackbox_probs", default="", help="with --boot: folder of a benchmark model with y_test_pred.npy, "
                 "e.g. ecg_ptbxl_benchmarking/output/exp0/models/fastai_xresnet1d101; named by --blackbox_name")
-ap.add_argument("--blackbox_db", default="/path/to/project/ecg_ptbxl_benchmarking/data/"
-                "ptbxl_v101/ptbxl_database.csv", help="PTB-XL database the benchmark ran on (v1.0.1): row order of "
+ap.add_argument("--blackbox_db", default=os.path.join(os.environ.get("PROTO_ROOT", "."), "ecg_ptbxl_benchmarking/data/"
+                "ptbxl_v101/ptbxl_database.csv"), help="PTB-XL database the benchmark ran on (v1.0.1): row order of "
                 "y_test_pred.npy")
 args = ap.parse_args()
 seeds = [int(s) for s in args.seeds.split(",")]

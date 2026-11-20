@@ -19,7 +19,7 @@ from tqdm import tqdm
 # =========================================================
 # PATH SETUP
 # =========================================================
-PROJECT_ROOT = "/path/to/project"
+PROJECT_ROOT = os.environ.get("PROTO_ROOT", ".")
 sys.path.insert(0, PROJECT_ROOT)
 
 from snorkel_ptbxl_AXV_annotator.models.axv_embedder import AXVEmbedder, N_LEADS   # noqa: E402

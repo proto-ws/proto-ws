@@ -64,7 +64,7 @@ assert TASK in TASKS, f"unknown --task {TASK!r}; choose from {TASKS}"
 # =========================================================
 # PATHS  (all absolute, independent of the working directory)
 # =========================================================
-ROOT = Path(os.environ.get("PROTO_ROOT", "/path/to/project"))
+ROOT = Path(os.environ.get("PROTO_ROOT", "."))
 ST_VEC    = ROOT / "snorkel_ptbxl_annotator/outputs/vector_store_multilead"
 ST_DOWN   = ROOT / "snorkel_ptbxl_annotator/outputs/downstream_classification"
 QRS_VEC   = ROOT / "snorkel_ptbxl_QRS_annotator/outputs/vector_store"
