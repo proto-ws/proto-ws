@@ -71,3 +71,5 @@ prototypes; `run_ablation.sh` trains and evaluates the classifier for all varian
 Python 3.10 or newer with PyTorch, NumPy, pandas, scikit-learn, Snorkel, FAISS, wfdb, matplotlib
 and tqdm. The PDF figures are written through pdflatex (pgf backend) when a LaTeX installation is
 available.
+
+The experiments ran on a single NVIDIA A100 GPU with 80 GB of memory.
