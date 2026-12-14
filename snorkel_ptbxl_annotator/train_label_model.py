@@ -17,6 +17,8 @@ from annotators.st_from_delineation import ST_LFS
 # CONFIG ─ aligned with your current pipeline
 # =========================================================
 EPISODE_DIR = "snorkel_ptbxl_annotator/outputs/beat_level"
+PTBXL_DB    = "./ptbxl/ptbxl_database.csv"
+TRAIN_FOLDS = list(range(1, 9))   # the Label Model is fitted on the training folds 1-8 only
 OUT_FILE    = "snorkel_ptbxl_annotator/outputs/st_probabilistic_labels_delineation.csv"
 MODEL_SAVE  = "snorkel_ptbxl_annotator/outputs/label_model_delineation_v2.pkl"
 
@@ -87,6 +89,18 @@ L = (
 )
 
 # =========================================================
+# FOLD ASSIGNMENT: fit only on training folds
+# =========================================================
+meta = pd.read_csv(PTBXL_DB)
+rec2fold = {os.path.basename(f): int(k) for f, k in zip(meta.filename_lr, meta.strat_fold)}
+folds = df["record"].map(rec2fold)
+if folds.isna().any():
+    raise RuntimeError(f"{folds.isna().sum()} beats without fold assignment")
+train_mask = folds.isin(TRAIN_FOLDS).values
+L_fit = L[train_mask]
+print(f"\nLabel Model fit on folds {TRAIN_FOLDS}: {len(L_fit):,} of {len(L):,} beats")
+
+# =========================================================
 # LF STATISTICS ─ using actual LF objects for correct names
 # =========================================================
 print("\nLabeling Functions Summary:")
@@ -132,7 +146,7 @@ label_model = LabelModel(
 )
 
 label_model.fit(
-    L_train=L,
+    L_train=L_fit,         # training folds only; the fitted model then labels every fold
     n_epochs=3000,         # generous given low overlap → helps convergence
     lr=0.001,
     l2=0.01,
@@ -156,6 +170,7 @@ df_out = pd.DataFrame({
     "beat_index":         df["beat_index"],
     "lead":               df["lead"],
     "region":             df.get("region", None),
+    "strat_fold":         folds.values,
 
     # Probabilities
     "p_none":             probs[:, NONE],

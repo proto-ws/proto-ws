@@ -27,7 +27,9 @@ Run the steps in this order. Each script describes its arguments in its header.
 
 **1. Weak labels (Section 5.1).** For each family, the labeling functions in
 `<family>/annotators/*_from_delineation.py` are applied by `<family>/runs/run_*_delineation.py`,
-and the votes are aggregated by `train_*label_model.py`.
+and the votes are aggregated by `train_*label_model.py`. For ST, the Snorkel label model is fitted
+on the votes of the training folds 1 to 8 only and then labels every fold; the other families
+aggregate their votes with fixed rules and fit nothing on the data.
 
 | Family | Folder                             |
 | ------ | ---------------------------------- |
@@ -64,7 +66,7 @@ prototypes; `run_ablation.sh` trains and evaluates the classifier for all varian
 | `faithfulness_ablation.py`              | family and group deletions                                      |
 | `explain_ecg.py`                        | explanation figures and the prototype deletion test             |
 | `prototype_drift.py`                    | distance of the trained prototypes to their construction        |
-| `statement_tables.py`                   | prototypes per statement and family                             |
+| `statement_tables.py`                   | per-statement test AUROC for each PTB-XL task (not in the paper) |
 
 ## Requirements
 
