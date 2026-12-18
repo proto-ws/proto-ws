@@ -68,7 +68,3 @@ The experiments ran on a single NVIDIA A100 GPU with 80 GB of memory.
   note         = {Non-archival workshop paper}
 }
 ```
-
-## License
-
-MIT (see `LICENSE`).
